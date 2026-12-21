@@ -1,57 +1,42 @@
-# Qurbanku — Kalkulator Patungan & Tabungan Qurban
+# Qurbanku: Kalkulator Patungan & Tabungan Qurban
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![React](https://img.shields.io/badge/React-18-61dafb?logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite)](https://vitejs.dev)
 
-Aplikasi web PWA untuk merencanakan ibadah qurban Idul Adha: kalkulator patungan sapi & kambing, tabungan qurban, edukasi fiqih, dan pengingat hari raya. Gratis, tanpa iklan, berjalan di browser.
+Aplikasi web untuk merencanakan qurban Idul Adha: hitung biaya patungan per orang, atur tabungan menuju hari raya, dan baca panduan fiqih singkat. Untuk keluarga atau kelompok yang ingin qurban bareng tanpa ribet hitung manual.
 
-**Live:** https://qurban-q.lovable.app
+**Coba langsung: https://qurban.alfindigital.com**
 
----
+## Yang bisa dilakukan
 
-## Fitur
+- Kalkulator patungan: pilih sapi, kambing, domba, atau unta, lalu lihat biaya per orang. Ada juga hitung mundur cicilan sampai Idul Adha berikutnya.
+- Tabungan qurban: catat setoran dan pantau targetnya.
+- Edukasi fiqih dan FAQ, plus halaman metodologi dan sumber data.
+- Pengingat: hitung mundur Idul Adha, daftar persiapan, dan notifikasi bila kamu izinkan.
+- Aplikasi bisa dipasang di HP (PWA), ada mode gelap/terang.
+- Cadangkan dan pulihkan data lewat file unduhan; data tersimpan di browser, tidak ada kode yang mengirim isian kamu ke server.
+- Ada info rekanan penyedia hewan dan tombol pesan lewat WhatsApp (opsional, tidak wajib dipakai).
 
-- 🐄 **Kalkulator Patungan** — Hitung patungan sapi (7 orang) & kambing per kepala
-- 💰 **Tabungan Qurban** — Rencanakan menabung dari sekarang
-- 📚 **Edukasi Fiqih** — Syarat, nishab, dan tata cara qurban sesuai syariat
-- 🔔 **Pengingat** — Countdown Idul Adha
-- 📲 **PWA Installable** — Pasang di HP layaknya aplikasi native
-- 🌙 **Dark mode** — Tema gelap/terang
+Situs di Lovable menambahkan skrip statistik pengunjung miliknya sendiri.
 
----
-
-## Quick Start
+## Jalankan di komputer sendiri
 
 ```bash
 git clone https://github.com/alfindigital/qurbanq.git
 cd qurbanq
 npm install
-npm run dev     # http://localhost:8080
-npm test        # unit tests
-npm run build   # production build
+npm run dev
 ```
 
----
+Perintah lain: `npm test` (unit test Vitest), `npm run lint`, `npm run build`.
 
-## Stack
+## Teknologi
 
-- React 18 + TypeScript 5 + Vite 5
-- Tailwind CSS + shadcn/ui + Framer Motion
-- PWA (vite-plugin-pwa + Workbox)
-- Vitest + Testing Library
+React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Framer Motion, PWA (vite-plugin-pwa), Vitest dan Playwright.
 
----
+## Kontribusi dan keamanan
 
-## Kontribusi
-
-Lihat [CONTRIBUTING.md](CONTRIBUTING.md). Fork → branch → PR.
-
-## Keamanan
-
-Lihat [SECURITY.md](SECURITY.md).
+Lihat [CONTRIBUTING.md](CONTRIBUTING.md) dan [SECURITY.md](SECURITY.md).
 
 ## Lisensi
 
-[MIT](LICENSE) — bebas digunakan dan dimodifikasi.
+[MIT](LICENSE)
