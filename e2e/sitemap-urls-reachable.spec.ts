@@ -16,7 +16,7 @@ import { test, expect } from "@playwright/test";
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const SITE = "https://qurban-q.lovable.app";
+const SITE = "https://qurban.alfindigital.com";
 
 test.describe("Sitemap URLs: 200 tanpa redirect chain", () => {
   test("setiap <loc> di sitemap dapat diakses (200) tanpa redirect", async ({ request }) => {

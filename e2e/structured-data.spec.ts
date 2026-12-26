@@ -49,7 +49,7 @@ test.describe("Structured data (JSON-LD)", () => {
     expect(app, "WebApplication JSON-LD harus ada di Beranda").toBeTruthy();
     expect(app!["@context"]).toBe("https://schema.org");
     expect(app!["name"]).toBeTruthy();
-    expect(app!["url"]).toBe("https://qurban-q.lovable.app/");
+    expect(app!["url"]).toBe("https://qurban.alfindigital.com/");
     // Sitewide juga tetap ada
     const types = blocks.map((b) => b["@type"]);
     expect(types).toContain("WebSite");
@@ -64,13 +64,13 @@ test.describe("Structured data (JSON-LD)", () => {
     expect(app, "WebApplication JSON-LD harus ada di Kalkulator").toBeTruthy();
     expect(crumbs, "BreadcrumbList JSON-LD harus ada di Kalkulator").toBeTruthy();
 
-    expect(app!["url"]).toBe("https://qurban-q.lovable.app/kalkulator");
+    expect(app!["url"]).toBe("https://qurban.alfindigital.com/kalkulator");
     expect(app!["applicationCategory"]).toBeTruthy();
 
     const items = crumbs!["itemListElement"] as Array<Record<string, unknown>>;
     expect(Array.isArray(items)).toBe(true);
     expect(items.length).toBeGreaterThanOrEqual(2);
     expect(items[0]["position"]).toBe(1);
-    expect(items[items.length - 1]["item"]).toBe("https://qurban-q.lovable.app/kalkulator");
+    expect(items[items.length - 1]["item"]).toBe("https://qurban.alfindigital.com/kalkulator");
   });
 });

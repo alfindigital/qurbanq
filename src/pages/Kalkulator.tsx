@@ -301,15 +301,15 @@ const Kalkulator = () => {
             applicationCategory: "FinanceApplication",
             operatingSystem: "Web",
             description: "Kalkulator qurban untuk menghitung biaya per orang berdasarkan jenis hewan (sapi, kambing, domba, unta).",
-            url: "https://qurban-q.lovable.app/kalkulator",
+            url: "https://qurban.alfindigital.com/kalkulator",
             offers: { "@type": "Offer", price: "0", priceCurrency: "IDR" },
           },
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Beranda", item: "https://qurban-q.lovable.app/" },
-              { "@type": "ListItem", position: 2, name: "Kalkulator", item: "https://qurban-q.lovable.app/kalkulator" },
+              { "@type": "ListItem", position: 1, name: "Beranda", item: "https://qurban.alfindigital.com/" },
+              { "@type": "ListItem", position: 2, name: "Kalkulator", item: "https://qurban.alfindigital.com/kalkulator" },
             ],
           },
         ]}

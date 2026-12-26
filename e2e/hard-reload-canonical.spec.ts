@@ -11,7 +11,7 @@ import { test, expect, type Page } from "@playwright/test";
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const SITE = "https://qurban-q.lovable.app";
+const SITE = "https://qurban.alfindigital.com";
 
 const ROUTES = [
   { path: "/", label: "Beranda" },
@@ -96,7 +96,7 @@ test.describe("Hard reload: status 200 & canonical self-reference", () => {
 
     await page.waitForFunction(() => {
       const c = document.head.querySelector('link[rel="canonical"]');
-      return c?.getAttribute("href") === "https://qurban-q.lovable.app/kalkulator";
+      return c?.getAttribute("href") === "https://qurban.alfindigital.com/kalkulator";
     });
 
     const canonical = await readCanonical(page);

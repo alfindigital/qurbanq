@@ -246,7 +246,7 @@ const Index = () => {
           name: "Qurbanku",
           applicationCategory: "LifestyleApplication",
           description: "Kalkulator dan tabungan qurban Idul Adha.",
-          url: "https://qurban-q.lovable.app/",
+          url: "https://qurban.alfindigital.com/",
         }}
       />
 

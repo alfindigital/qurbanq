@@ -4,8 +4,8 @@
 
 ## Pages
 
-- [Beranda](/): Kalkulator qurban langsung — pilih hewan, hitung patungan, kirim pesanan via WhatsApp.
-- [Kalkulator](/kalkulator): Kalkulator harga & patungan hewan qurban.
-- [Tabungan](/tabungan): Rencana menabung untuk qurban dengan target dan estimasi setoran.
-- [Edukasi](/edukasi): Hukum, syarat, tata cara qurban, dan tanya jawab.
-- [Pengingat](/pengingat): Pengingat hari raya Idul Adha (30, 7, 3, dan 1 hari sebelum).
+- [Beranda](https://qurban.alfindigital.com/): Kalkulator qurban langsung — pilih hewan, hitung patungan, kirim pesanan via WhatsApp.
+- [Kalkulator](https://qurban.alfindigital.com/kalkulator): Kalkulator harga & patungan hewan qurban.
+- [Tabungan](https://qurban.alfindigital.com/tabungan): Rencana menabung untuk qurban dengan target dan estimasi setoran.
+- [Edukasi](https://qurban.alfindigital.com/edukasi): Hukum, syarat, tata cara qurban, dan tanya jawab.
+- [Pengingat](https://qurban.alfindigital.com/pengingat): Pengingat hari raya Idul Adha (30, 7, 3, dan 1 hari sebelum).

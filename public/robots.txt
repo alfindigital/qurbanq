@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://qurban-q.lovable.app/sitemap.xml
+Sitemap: https://qurban.alfindigital.com/sitemap.xml

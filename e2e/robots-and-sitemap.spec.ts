@@ -16,7 +16,7 @@ import { test, expect } from "@playwright/test";
  * sitemap.xml:
  * - Status 200, content-type XML.
  * - Merupakan <urlset> valid dengan namespace sitemap 0.9.
- * - Berisi <loc> untuk https://qurban-q.lovable.app/ dan .../kalkulator
+ * - Berisi <loc> untuk https://qurban.alfindigital.com/ dan .../kalkulator
  *   (dan route publik lain: /tabungan, /edukasi, /pengingat).
  * - Tidak berisi route internal (*, /not-found, /lovable/*).
  * - Semua <loc> adalah URL absolut https tanpa duplikat.
@@ -28,7 +28,7 @@ import { test, expect } from "@playwright/test";
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const SITE = "https://qurban-q.lovable.app";
+const SITE = "https://qurban.alfindigital.com";
 
 const EXPECTED_ROUTES = ["/", "/kalkulator", "/tabungan", "/edukasi", "/pengingat"] as const;
 

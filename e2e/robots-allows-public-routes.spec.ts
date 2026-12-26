@@ -13,7 +13,7 @@ import { test, expect } from "@playwright/test";
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const SITEMAP_URL = "https://qurban-q.lovable.app/sitemap.xml";
+const SITEMAP_URL = "https://qurban.alfindigital.com/sitemap.xml";
 
 const PUBLIC_ROUTES = ["/", "/kalkulator", "/tabungan", "/edukasi", "/pengingat"] as const;
 const CRAWLERS = ["*", "Googlebot", "Bingbot", "Twitterbot", "facebookexternalhit"] as const;

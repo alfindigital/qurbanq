@@ -6,8 +6,8 @@ import { test, expect } from "@playwright/test";
  *
  * Kontrak:
  * - Canonical URL:
- *     * Beranda   -> https://qurban-q.lovable.app/
- *     * Kalkulator -> https://qurban-q.lovable.app/kalkulator
+ *     * Beranda   -> https://qurban.alfindigital.com/
+ *     * Kalkulator -> https://qurban.alfindigital.com/kalkulator
  *   Diinject oleh react-helmet-async setelah hydrate, jadi diuji lewat
  *   browser (bukan raw HTTP) agar Helmet sempat berjalan.
  * - Meta robots: server-rendered di index.html dengan content
@@ -16,7 +16,7 @@ import { test, expect } from "@playwright/test";
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const SITE = "https://qurban-q.lovable.app";
+const SITE = "https://qurban.alfindigital.com";
 
 const ROUTES: Array<{ path: string; canonical: string; label: string }> = [
   { path: "/", canonical: `${SITE}/`, label: "Beranda" },

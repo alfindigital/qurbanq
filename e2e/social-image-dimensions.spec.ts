@@ -10,7 +10,7 @@ import { test, expect, type Page, type APIRequestContext } from "@playwright/tes
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const PROD_ORIGIN = "https://qurban-q.lovable.app";
+const PROD_ORIGIN = "https://qurban.alfindigital.com";
 const ROUTES = ["/", "/kalkulator", "/tabungan", "/edukasi", "/pengingat", "/donasi"] as const;
 
 const VARIANTS = [

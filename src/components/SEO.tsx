@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 
-const SITE = "https://qurban-q.lovable.app";
+const SITE = "https://qurban.alfindigital.com";
 
 interface SEOProps {
   title: string;
@@ -35,6 +35,7 @@ const IMAGE_ALT = "Qurbanku — Kalkulator Patungan & Tabungan Qurban";
 const MANAGED_ATTR = "data-og-images";
 
 const STATIC_SELECTORS = [
+  'link[rel="canonical"]',
   'meta[name="description"]',
   'meta[property="og:type"]',
   'meta[property="og:title"]',

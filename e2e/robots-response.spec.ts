@@ -9,7 +9,7 @@ import { test, expect } from "@playwright/test";
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const PROJECT_ORIGIN = "https://qurban-q.lovable.app";
+const PROJECT_ORIGIN = "https://qurban.alfindigital.com";
 
 test.describe("robots.txt: response dan konten sitemap", () => {
   test("robots.txt merespon 200 dengan Content-Type text/plain dan tidak kosong", async ({ request }) => {

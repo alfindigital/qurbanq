@@ -17,7 +17,7 @@ import { test, expect, type Page } from "@playwright/test";
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const SITE = "https://qurban-q.lovable.app";
+const SITE = "https://qurban.alfindigital.com";
 
 const ROUTES: Array<{ path: string; label: string }> = [
   { path: "/", label: "Beranda" },
@@ -79,14 +79,12 @@ test.describe("Canonical & social URL metadata", () => {
     });
   }
 
-  test("index.html source tidak memiliki <link rel=canonical> (dikelola Helmet per-route)", async ({ request }) => {
+  test("index.html source memiliki canonical fallback produksi untuk crawler non-JS", async ({ request }) => {
     const res = await request.get(`${BASE}/`);
     const html = await res.text();
-    const canonicalMatches = html.match(/<link[^>]+rel=["']canonical["']/gi) ?? [];
-    expect(
-      canonicalMatches.length,
-      "canonical tidak boleh diset statis di index.html - harus dari Helmet agar per-route benar"
-    ).toBe(0);
+    const canonicalMatches = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/gi) ?? [];
+    expect(canonicalMatches.length, "index.html harus punya tepat 1 canonical fallback").toBe(1);
+    expect(canonicalMatches[0]).toContain(`href="${SITE}/"`);
   });
 
   test("kalkulator canonical berbeda dari beranda (bukan homepage yang ter-atribut)", async ({ page }) => {

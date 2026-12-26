@@ -8,14 +8,14 @@ import { test, expect } from "@playwright/test";
  * Kontrak:
  * - GET / dan GET /kalkulator sama-sama status 200 dengan Content-Type text/html.
  * - Response body memuat blok <script type="application/ld+json"> untuk:
- *     * WebPage Beranda   -> url https://qurban-q.lovable.app/
- *     * WebPage Kalkulator -> url https://qurban-q.lovable.app/kalkulator
+ *     * WebPage Beranda   -> url https://qurban.alfindigital.com/
+ *     * WebPage Kalkulator -> url https://qurban.alfindigital.com/kalkulator
  * - Setiap blok JSON-LD parse sebagai JSON valid dan memiliki
  *   @context = "https://schema.org".
  */
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const SITE = "https://qurban-q.lovable.app";
+const SITE = "https://qurban.alfindigital.com";
 
 type JsonLd = Record<string, unknown> & {
   "@context"?: string;

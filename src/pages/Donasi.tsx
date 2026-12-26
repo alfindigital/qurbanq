@@ -71,7 +71,7 @@ const Donasi = () => {
             "Titip donasi qurban Anda secara online lewat Qurbanku. Harga transparan, hewan sesuai syariat, dan distribusi ke yang membutuhkan di Indonesia.",
           author: { "@type": "Organization", name: "Qurbanku" },
           publisher: { "@type": "Organization", name: "Qurbanku" },
-          mainEntityOfPage: { "@type": "WebPage", "@id": "https://qurban-q.lovable.app/donasi" },
+          mainEntityOfPage: { "@type": "WebPage", "@id": "https://qurban.alfindigital.com/donasi" },
         }}
       />
 

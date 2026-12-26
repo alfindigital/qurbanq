@@ -12,7 +12,7 @@ import { test, expect } from "@playwright/test";
  */
 
 const DEV = process.env.E2E_BASE_URL ?? "http://localhost:8080";
-const PROD = "https://qurban-q.lovable.app";
+const PROD = "https://qurban.alfindigital.com";
 
 const ROUTES = ["/", "/kalkulator"] as const;
 
