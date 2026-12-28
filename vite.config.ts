@@ -54,18 +54,18 @@ export default defineConfig(({ mode }) => ({
       manifest: false, // we ship our own /manifest.json
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,ico,webp,woff2}"],
-        navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/~oauth/, /^\/api/],
+        // Keep the offline copy out of Workbox's automatic matches for / and /index.html.
+        navigateFallback: null,
+        modifyURLPrefix: { "index.html": "index.html?offline=1" },
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            // HTML navigations: always try network first so new builds win
-            urlPattern: ({ request }) => request.mode === "navigate",
-            handler: "NetworkFirst",
+            // A cached page can reference chunks removed by a newer deployment.
+            urlPattern: ({ request, url, sameOrigin }) =>
+              sameOrigin && request.mode === "navigate" && !/^\/(?:~oauth|api)/.test(url.pathname),
+            handler: "NetworkOnly",
             options: {
-              cacheName: "html-cache",
-              networkTimeoutSeconds: 3,
-              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 * 7 },
+              precacheFallback: { fallbackURL: "/index.html?offline=1" },
             },
           },
           {
