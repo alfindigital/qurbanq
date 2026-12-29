@@ -1,6 +1,6 @@
 import { Baby, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { animalOptions, formatCurrency, generateWhatsAppLink } from "@/lib/qurban-data";
+import { animalOptions, formatCurrency, generateChatLink } from "@/lib/qurban-data";
 
 // #18 Kalkulator ringan aqiqah — pakai harga kambing yang sudah ada.
 const AqiqahCard = () => {
@@ -10,7 +10,7 @@ const AqiqahCard = () => {
 
   const chat = (gender: string, total: number) => {
     const msg = `Assalamualaikum, saya ingin memesan paket aqiqah untuk anak ${gender} (${gender === "laki-laki" ? "2" : "1"} ekor kambing, total ${formatCurrency(total)}). Mohon info lebih lanjut.`;
-    window.open(generateWhatsAppLink(msg, `aqiqah:${gender}`), "_blank");
+    window.open(generateChatLink(msg, `aqiqah:${gender}`), "_blank");
   };
 
   return (
@@ -44,7 +44,7 @@ const AqiqahCard = () => {
         size="sm"
         variant="outline"
         className="w-full border-primary/40 text-primary hover:bg-primary/10"
-        onClick={() => window.open(generateWhatsAppLink("Assalamualaikum, saya ingin konsultasi paket aqiqah.", "aqiqah:konsultasi"), "_blank")}
+        onClick={() => window.open(generateChatLink("Assalamualaikum, saya ingin konsultasi paket aqiqah.", "aqiqah:konsultasi"), "_blank")}
       >
         <MessageCircle className="mr-1.5 h-4 w-4" strokeWidth={2} /> Konsultasi Aqiqah
       </Button>

@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Beranda](https://qurban.alfindigital.com/): Kalkulator qurban langsung — pilih hewan, hitung patungan, kirim pesanan via WhatsApp.
+- [Beranda](https://qurban.alfindigital.com/): Kalkulator qurban langsung — pilih hewan, hitung patungan, kirim pesanan via Telegram.
 - [Kalkulator](https://qurban.alfindigital.com/kalkulator): Kalkulator harga & patungan hewan qurban.
 - [Tabungan](https://qurban.alfindigital.com/tabungan): Rencana menabung untuk qurban dengan target dan estimasi setoran.
 - [Edukasi](https://qurban.alfindigital.com/edukasi): Hukum, syarat, tata cara qurban, dan tanya jawab.

@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { downloadBackup, importAllData, pickBackupFile } from "@/lib/storage";
 
-// Blok Backup/Restore data lokal. Ditampilkan konsisten di setiap page tepat sebelum CTA WhatsApp.
+// Blok Backup/Restore data lokal. Ditampilkan konsisten di setiap page tepat sebelum CTA chat.
 const BackupDataCard = () => {
   return (
     <section

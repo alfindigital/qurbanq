@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Heart, Globe, ShieldCheck, Truck, Users, MessageCircle, ArrowLeft, HandHeart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { generateWhatsAppLink } from "@/lib/qurban-data";
+import { generateChatLink } from "@/lib/qurban-data";
 import SEO from "@/components/SEO";
 import BackupDataCard from "@/components/BackupDataCard";
 
@@ -188,7 +188,7 @@ const Donasi = () => {
           className="bg-[hsl(var(--wa-green))] hover:bg-[hsl(var(--wa-green))]/90 text-white"
           onClick={() =>
             window.open(
-              generateWhatsAppLink(
+              generateChatLink(
                 "Assalamualaikum, saya ingin melakukan donasi qurban. Mohon informasi program dan harga.",
                 "donasi:cta"
               ),

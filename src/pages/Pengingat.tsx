@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Clock, MessageCircle, CheckCircle2, Bell, BellOff, BellRing, Download, Upload } from "lucide-react";
 import SEO from "@/components/SEO";
-import { getDaysUntilIdulAdha, getNextIdulAdhaInfo, preparationChecklist, generateWhatsAppLink } from "@/lib/qurban-data";
+import { getDaysUntilIdulAdha, getNextIdulAdhaInfo, preparationChecklist, generateChatLink } from "@/lib/qurban-data";
 import { downloadBackup, importAllData, pickBackupFile } from "@/lib/storage";
 import {
   loadReminders,
@@ -298,9 +298,9 @@ const Pengingat = () => {
         <Button
           size="sm"
           className="bg-[hsl(var(--wa-green))] hover:bg-[hsl(var(--wa-green))]/90 text-white"
-          onClick={() => window.open(generateWhatsAppLink("Assalamualaikum, saya ingin memesan hewan qurban. Mohon info ketersediaan.", "pengingat:cta"), "_blank")}
+          onClick={() => window.open(generateChatLink("Assalamualaikum, saya ingin memesan hewan qurban. Mohon info ketersediaan.", "pengingat:cta"), "_blank")}
         >
-          <MessageCircle className="mr-2 h-4 w-4" strokeWidth={1.8} /> Pesan via WhatsApp
+          <MessageCircle className="mr-2 h-4 w-4" strokeWidth={1.8} /> Pesan via Telegram
         </Button>
       </div>
     </div>

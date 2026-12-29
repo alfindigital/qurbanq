@@ -8,7 +8,7 @@ import { Check, Flame, MessageCircle, Pencil, PiggyBank, Plus, Trash2, X } from 
 import { toast } from "sonner";
 import SEO from "@/components/SEO";
 import BackupDataCard from "@/components/BackupDataCard";
-import { animalOptions, formatCurrency, generateWhatsAppLink, getNextIdulAdha } from "@/lib/qurban-data";
+import { animalOptions, formatCurrency, generateChatLink, getNextIdulAdha } from "@/lib/qurban-data";
 import ReverseCalculator from "@/components/ReverseCalculator";
 import { calcStreak } from "@/lib/streak";
 import { loadReminders, saveReminders } from "@/lib/notifications";
@@ -397,10 +397,10 @@ const Tabungan = () => {
                 className="bg-[hsl(var(--wa-green))] hover:bg-[hsl(var(--wa-green))]/90 text-white"
                 onClick={() => {
                   const msg = `Assalamualaikum, saya sudah menyiapkan dana qurban untuk ${animal.label} (${formatCurrency(target)}). Mohon info ketersediaan dan cara pemesanan.`;
-                  window.open(generateWhatsAppLink(msg, "tabungan:target-tercapai"), "_blank");
+                  window.open(generateChatLink(msg, "tabungan:target-tercapai"), "_blank");
                 }}
               >
-                <MessageCircle className="mr-2 h-4 w-4" strokeWidth={1.8} /> Pesan via WhatsApp
+                <MessageCircle className="mr-2 h-4 w-4" strokeWidth={1.8} /> Pesan via Telegram
               </Button>
             </div>
           )}

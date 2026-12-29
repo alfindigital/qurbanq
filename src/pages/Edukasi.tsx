@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BookOpen, Scale, Users, Star, MessageCircle, HelpCircle, ArrowLeft, Heart, ArrowRight } from "lucide-react";
-import { educationArticles, faqItems, generateWhatsAppLink } from "@/lib/qurban-data";
+import { educationArticles, faqItems, generateChatLink } from "@/lib/qurban-data";
 import SEO from "@/components/SEO";
 import BackupDataCard from "@/components/BackupDataCard";
 import KajianSection from "@/components/KajianSection";
@@ -108,7 +108,7 @@ const Edukasi = () => {
             <Button
               size="sm"
               className="bg-[hsl(var(--wa-green))] hover:bg-[hsl(var(--wa-green))]/90 text-white"
-              onClick={() => window.open(generateWhatsAppLink("Assalamualaikum, saya ingin konsultasi memilih hewan qurban yang tepat.", "edukasi:konsultasi"), "_blank")}
+              onClick={() => window.open(generateChatLink("Assalamualaikum, saya ingin konsultasi memilih hewan qurban yang tepat.", "edukasi:konsultasi"), "_blank")}
             >
               <MessageCircle className="mr-2 h-4 w-4" strokeWidth={1.8} /> Konsultasi Gratis
             </Button>
@@ -155,7 +155,7 @@ const Edukasi = () => {
               <Button
                 size="sm"
                 className="bg-[hsl(var(--wa-green))] hover:bg-[hsl(var(--wa-green))]/90 text-white"
-                onClick={() => window.open(generateWhatsAppLink(`Assalamualaikum, saya baru membaca artikel "${article.title}" dan tertarik untuk berqurban. Mohon info lebih lanjut.`, `edukasi:${article.id}`), "_blank")}
+                onClick={() => window.open(generateChatLink(`Assalamualaikum, saya baru membaca artikel "${article.title}" dan tertarik untuk berqurban. Mohon info lebih lanjut.`, `edukasi:${article.id}`), "_blank")}
               >
                 <MessageCircle className="mr-2 h-4 w-4" strokeWidth={1.8} /> Hubungi Kami
               </Button>

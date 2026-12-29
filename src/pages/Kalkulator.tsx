@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MessageCircle, ChevronRight, UserPlus, X, Share2, Download, Check, Copy } from "lucide-react";
 import SEO from "@/components/SEO";
-import { animalOptions, formatCurrency, generateWhatsAppLink, getDaysUntilIdulAdha, type AnimalType } from "@/lib/qurban-data";
+import { animalOptions, formatCurrency, generateChatLink, getDaysUntilIdulAdha, type AnimalType } from "@/lib/qurban-data";
 import { pushOrderHistory } from "@/lib/order-history";
 import { animalIconMap } from "@/components/AnimalIcons";
 import { buildShareUrl, readIncomingShare } from "@/lib/share-state";
@@ -205,7 +205,7 @@ const Kalkulator = () => {
       : `\n\nJumlah Peserta: ${activePersons} orang\nBiaya per orang: ${formatCurrency(costPerPerson)}`;
     const msg = `Assalamualaikum, saya ingin memesan hewan qurban:\n\nHewan: ${animal.label}\nBerat: ${animal.weight}\nHarga: ${formatCurrency(animal.price)}${participantList}\n\nMohon informasi lebih lanjut. Jazakallahu khairan.`;
     pushOrderHistory({ source: "kalkulator:pesan", label: animal.label, amount: totalCost });
-    window.open(generateWhatsAppLink(msg, "kalkulator:pesan"), "_blank");
+    window.open(generateChatLink(msg, "kalkulator:pesan"), "_blank");
   };
 
   const shareToParticipant = (name: string) => {
@@ -582,7 +582,7 @@ const Kalkulator = () => {
           <div className="flex flex-col gap-2">
             {animal?.type !== "unta" && (
               <Button onClick={handleOrder} disabled={!!errors.persons || !!errors.price} className="bg-[hsl(var(--wa-green))] hover:bg-[hsl(var(--wa-green))]/90 text-white disabled:opacity-60 disabled:cursor-not-allowed">
-                <MessageCircle className="mr-2 h-4 w-4" strokeWidth={1.8} /> Pesan via WhatsApp
+                <MessageCircle className="mr-2 h-4 w-4" strokeWidth={1.8} /> Pesan via Telegram
               </Button>
             )}
             {validParticipants.length > 1 && (

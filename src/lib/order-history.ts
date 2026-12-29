@@ -1,4 +1,4 @@
-// #28 Riwayat lokal setiap kali user klik CTA WhatsApp, untuk memudahkan
+// #28 Riwayat lokal setiap kali user klik CTA pesan, untuk memudahkan
 // mereka membuka pesanan sebelumnya tanpa harus mengisi ulang kalkulator.
 import { readVersioned, writeVersioned } from "./storage";
 

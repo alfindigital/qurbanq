@@ -70,7 +70,7 @@ const Metodologi = () => {
         <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
           Qurbanku adalah aplikasi <strong>kalkulator dan pengingat</strong>, bukan
           marketplace. Kami tidak menahan dana atau escrow. Semua transaksi terjadi
-          langsung antara kamu dan penyedia hewan qurban via WhatsApp.
+          langsung antara kamu dan penyedia hewan qurban via Telegram.
         </p>
       </section>
     </div>

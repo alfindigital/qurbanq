@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { animalOptions, faqItems, formatCurrency, generateWhatsAppLink, getDaysUntilIdulAdha, getNextIdulAdhaInfo, type AnimalType } from "@/lib/qurban-data";
+import { animalOptions, faqItems, formatCurrency, generateChatLink, getDaysUntilIdulAdha, getNextIdulAdhaInfo, type AnimalType } from "@/lib/qurban-data";
 import { animalIconMap } from "@/components/AnimalIcons";
 import { buildShareUrl, readIncomingShare } from "@/lib/share-state";
 import { pushOrderHistory } from "@/lib/order-history";
@@ -171,7 +171,7 @@ const Index = () => {
     const total = animal.price + (addonPelosok ? ADDON_PRICE : 0);
     const msg = `Assalamualaikum, saya ingin memesan hewan qurban:\n\nHewan: ${animal.label}\nBerat: ${animal.weight}\nHarga: ${formatCurrency(animal.price)}${addonLine}${participantList}\n\nTotal: ${formatCurrency(total)}\n\nMohon informasi lebih lanjut. Jazakallahu khairan.`;
     pushOrderHistory({ source: "beranda:pesan", label: animal.label, amount: total });
-    window.open(generateWhatsAppLink(msg, "beranda:pesan"), "_blank");
+    window.open(generateChatLink(msg, "beranda:pesan"), "_blank");
   };
 
   const shareToParticipant = (name: string) => {
@@ -238,7 +238,7 @@ const Index = () => {
     <div className="space-y-6">
       <SEO
         title="Qurbanku — Kalkulator & Tabungan Qurban"
-        description="Hitung biaya qurban Idul Adha per orang, atur daftar peserta, dan kirim pesanan via WhatsApp langsung dari beranda Qurbanku."
+        description="Hitung biaya qurban Idul Adha per orang, atur daftar peserta, dan kirim pesanan via Telegram langsung dari beranda Qurbanku."
         path="/"
         jsonLd={{
           "@context": "https://schema.org",
@@ -583,7 +583,7 @@ const Index = () => {
 
       <BackupDataCard />
 
-      {/* CTA WhatsApp */}
+      {/* CTA chat */}
       <section className="rounded-[1.75rem] bg-secondary p-6 text-secondary-foreground shadow-soft">
         <div className="flex items-start gap-4">
           <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -596,9 +596,9 @@ const Index = () => {
               size="sm"
               variant="secondary"
               className="mt-3 bg-background text-foreground hover:bg-background/90"
-              onClick={() => window.open(generateWhatsAppLink("Assalamualaikum, saya ingin konsultasi qurban.", "beranda:konsultasi"), "_blank")}
+              onClick={() => window.open(generateChatLink("Assalamualaikum, saya ingin konsultasi qurban.", "beranda:konsultasi"), "_blank")}
             >
-              Chat via WhatsApp
+              Chat via Telegram
             </Button>
           </div>
         </div>

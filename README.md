@@ -14,7 +14,7 @@ Aplikasi web untuk merencanakan qurban Idul Adha: hitung biaya patungan per oran
 - Pengingat: hitung mundur Idul Adha, daftar persiapan, dan notifikasi bila kamu izinkan.
 - Aplikasi bisa dipasang di HP (PWA), ada mode gelap/terang.
 - Cadangkan dan pulihkan data lewat file unduhan; data tersimpan di browser, tidak ada kode yang mengirim isian kamu ke server.
-- Ada info rekanan penyedia hewan dan tombol pesan lewat WhatsApp (opsional, tidak wajib dipakai).
+- Ada info rekanan penyedia hewan dan tombol pesan lewat Telegram (opsional, tidak wajib dipakai).
 
 Situs di Lovable menambahkan skrip statistik pengunjung miliknya sendiri.
 

@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "6289619093961";
+export const TELEGRAM_USERNAME = "alfindigital";
 
 export type AnimalType = "sapi" | "kambing" | "domba" | "unta";
 
@@ -67,14 +67,14 @@ export const formatCurrency = (amount: number): string => {
 };
 
 // `source` di-embed sebagai baris footer supaya kita bisa lacak section mana
-// yang paling banyak convert ke WhatsApp (analog UTM, karena wa.me tidak
+// yang paling banyak dipakai memesan (analog UTM, karena t.me tidak
 // mendukung query param tambahan).
-export const generateWhatsAppLink = (message: string, source?: string): string => {
-  // Normalize control chars & CRLF supaya wa.me tidak truncate pesan
+export const generateChatLink = (message: string, source?: string): string => {
+  // Normalize control chars & CRLF supaya pesan tidak terpotong
   // eslint-disable-next-line no-control-regex -- sengaja menyaring control char
   const clean = message.replace(/\r/g, "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
   const suffix = source ? `\n\n_(via qurbanku • ${source})_` : "";
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(clean + suffix)}`;
+  return `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(clean + suffix)}`;
 };
 
 // Perkiraan tanggal Idul Adha (10 Dzulhijjah) beserta tahun Hijriah-nya.
