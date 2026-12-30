@@ -3,7 +3,7 @@ import { Sparkles, TrendingUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { animalOptions, formatCurrency, getDaysUntilIdulAdha } from "@/lib/qurban-data";
-import { formatRupiahInput, parseRupiahInput, readRupiahChange } from "@/lib/rupiah-input";
+import { formatRupiahInput, readRupiahChange } from "@/lib/rupiah-input";
 
 // #21 Reverse calculator — "kalau nabung Rp X/hari, hewan apa yang muat?"
 const ReverseCalculator = () => {
