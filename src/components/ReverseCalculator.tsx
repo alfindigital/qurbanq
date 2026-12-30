@@ -3,10 +3,13 @@ import { Sparkles, TrendingUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { animalOptions, formatCurrency, getDaysUntilIdulAdha } from "@/lib/qurban-data";
+import { formatRupiahInput, parseRupiahInput } from "@/lib/rupiah-input";
 
 // #21 Reverse calculator — "kalau nabung Rp X/hari, hewan apa yang muat?"
 const ReverseCalculator = () => {
   const [perDay, setPerDay] = useState<number>(20000);
+  const [perDayInput, setPerDayInput] = useState(() => formatRupiahInput(20000));
+  const [perDayError, setPerDayError] = useState("");
 
   const daysLeft = useMemo(() => Math.max(1, getDaysUntilIdulAdha()), []);
 
@@ -18,6 +21,18 @@ const ReverseCalculator = () => {
     .sort((a, b) => a.price - b.price)[0];
 
   const presets = [10000, 20000, 50000, 100000];
+
+  const handlePerDayChange = (raw: string) => {
+    setPerDayInput(raw);
+    const parsed = parseRupiahInput(raw);
+    if (parsed === null) {
+      setPerDayError(raw.trim() ? "Nominal tidak valid" : "");
+      return;
+    }
+    setPerDay(parsed);
+    setPerDayInput(formatRupiahInput(parsed));
+    setPerDayError("");
+  };
 
   return (
     <section className="rounded-2xl border border-secondary/30 bg-sage-soft p-5 space-y-4">
@@ -39,20 +54,30 @@ const ReverseCalculator = () => {
           <span className="text-sm font-semibold text-muted-foreground">Rp</span>
           <Input
             id="reverse-perday"
-            type="number"
-            min={0}
-            step={5000}
-            value={perDay}
-            onChange={(e) => setPerDay(Math.max(0, parseInt(e.target.value) || 0))}
+            type="text"
+            inputMode="numeric"
+            value={perDayInput}
+            onChange={(e) => handlePerDayChange(e.target.value)}
             className="flex-1 border-0 bg-transparent px-0 text-lg font-bold text-forest shadow-none focus-visible:ring-0"
+            aria-invalid={Boolean(perDayError)}
+            aria-describedby={perDayError ? "reverse-perday-error" : undefined}
           />
         </div>
+        {perDayError && (
+          <p id="reverse-perday-error" role="alert" className="text-[11px] text-destructive">
+            {perDayError}
+          </p>
+        )}
         <div className="flex flex-wrap gap-1.5">
           {presets.map((amt) => (
             <button
               key={amt}
               type="button"
-              onClick={() => setPerDay(amt)}
+              onClick={() => {
+                setPerDay(amt);
+                setPerDayInput(formatRupiahInput(amt));
+                setPerDayError("");
+              }}
               className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                 perDay === amt
                   ? "border-primary bg-primary text-primary-foreground"

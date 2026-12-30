@@ -12,6 +12,7 @@ import { animalOptions, formatCurrency, generateChatLink, getNextIdulAdha } from
 import ReverseCalculator from "@/components/ReverseCalculator";
 import { calcStreak } from "@/lib/streak";
 import { loadReminders, saveReminders } from "@/lib/notifications";
+import { formatRupiahInput, parseRupiahInput } from "@/lib/rupiah-input";
 
 const TABUNGAN_KEY = "qurbanku-tabungan";
 const LEDGER_KEY = "qurbanku-tabungan-ledger";
@@ -57,13 +58,21 @@ const Tabungan = () => {
   const [months, setMonths] = useState(initial?.months ?? monthsUntilAdha());
   // Default sudah ditabung = 0 untuk pengguna baru / setelah reset data
   const [saved, setSaved] = useState<number>(Number(initial?.saved) || 0);
+  const [savedInput, setSavedInput] = useState(() => formatRupiahInput(Number(initial?.saved) || 0));
+  const [savedError, setSavedError] = useState("");
   const [ledger, setLedger] = useState<LedgerEntry[]>(loadLedger);
   const [quickAmount, setQuickAmount] = useState("");
+  const [quickAmountError, setQuickAmountError] = useState("");
 
 
   useEffect(() => {
     localStorage.setItem(TABUNGAN_KEY, JSON.stringify({ selectedAnimal, months, saved }));
   }, [selectedAnimal, months, saved]);
+
+  useEffect(() => {
+    setSavedInput(formatRupiahInput(saved));
+    setSavedError("");
+  }, [saved]);
 
 
   useEffect(() => {
@@ -121,23 +130,27 @@ const Tabungan = () => {
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editAmount, setEditAmount] = useState("");
+  const [editAmountError, setEditAmountError] = useState("");
   const [editDate, setEditDate] = useState("");
 
   const startEdit = (entry: LedgerEntry) => {
     setEditingId(entry.id);
-    setEditAmount(String(entry.amount));
+    setEditAmount(formatRupiahInput(entry.amount));
+    setEditAmountError("");
     setEditDate(entry.date.slice(0, 10));
   };
 
   const cancelEdit = () => {
     setEditingId(null);
     setEditAmount("");
+    setEditAmountError("");
     setEditDate("");
   };
 
   const saveEdit = (id: string) => {
-    const amt = parseInt(editAmount, 10);
-    if (!amt || amt <= 0) {
+    const amt = parseRupiahInput(editAmount);
+    if (amt === null || amt <= 0) {
+      setEditAmountError("Nominal tidak valid");
       toast.error("Nominal harus lebih dari 0");
       return;
     }
@@ -157,11 +170,17 @@ const Tabungan = () => {
     toast.success("Setoran diperbarui");
   };
 
+  const quickAmountValue = parseRupiahInput(quickAmount);
+
   const handleQuickAdd = () => {
-    const n = parseInt(quickAmount, 10);
-    if (!n || n <= 0) return;
+    const n = parseRupiahInput(quickAmount);
+    if (n === null || n <= 0) {
+      if (quickAmount.trim()) setQuickAmountError("Nominal tidak valid");
+      return;
+    }
     addDeposit(n);
     setQuickAmount("");
+    setQuickAmountError("");
   };
 
   const dateLabel = (iso: string) => {
@@ -204,12 +223,30 @@ const Tabungan = () => {
             <div className="space-y-2">
               <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Sudah Ditabung</Label>
               <Input
-                type="number"
-                min={0}
+                type="text"
+                inputMode="numeric"
                 placeholder="0"
-                value={saved}
-                onChange={(e) => setSaved(Math.max(0, parseInt(e.target.value) || 0))}
+                value={savedInput}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  setSavedInput(raw);
+                  const parsed = parseRupiahInput(raw);
+                  if (parsed === null) {
+                    setSavedError(raw.trim() ? "Nominal tidak valid" : "");
+                    return;
+                  }
+                  setSaved(parsed);
+                  setSavedInput(formatRupiahInput(parsed));
+                  setSavedError("");
+                }}
+                aria-invalid={Boolean(savedError)}
+                aria-describedby={savedError ? "saved-amount-error" : undefined}
               />
+              {savedError && (
+                <p id="saved-amount-error" role="alert" className="text-[11px] text-destructive">
+                  {savedError}
+                </p>
+              )}
             </div>
 
           </div>
@@ -293,15 +330,36 @@ const Tabungan = () => {
               ))}
             </div>
             <div className="flex gap-2">
-              <Input
-                type="number"
-                placeholder="Nominal lain..."
-                value={quickAmount}
-                onChange={(e) => setQuickAmount(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleQuickAdd(); } }}
-                className="flex-1 text-sm"
-              />
-              <Button size="sm" onClick={handleQuickAdd} disabled={!quickAmount || parseInt(quickAmount, 10) <= 0} aria-label="Tambah setoran">
+              <div className="flex-1 space-y-1">
+                <Input
+                  type="text"
+                  inputMode="numeric"
+                  placeholder="Nominal lain..."
+                  aria-label="Nominal lain..."
+                  value={quickAmount}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    setQuickAmount(raw);
+                    const parsed = parseRupiahInput(raw);
+                    if (parsed === null) {
+                      setQuickAmountError(raw.trim() ? "Nominal tidak valid" : "");
+                      return;
+                    }
+                    setQuickAmount(formatRupiahInput(parsed));
+                    setQuickAmountError("");
+                  }}
+                  onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleQuickAdd(); } }}
+                  className="text-sm"
+                  aria-invalid={Boolean(quickAmountError)}
+                  aria-describedby={quickAmountError ? "quick-amount-error" : undefined}
+                />
+                {quickAmountError && (
+                  <p id="quick-amount-error" role="alert" className="text-[11px] text-destructive">
+                    {quickAmountError}
+                  </p>
+                )}
+              </div>
+              <Button size="sm" onClick={handleQuickAdd} disabled={quickAmountValue === null || quickAmountValue <= 0} aria-label="Tambah setoran" className="self-start">
                 <Plus className="h-4 w-4" strokeWidth={2} />
               </Button>
             </div>
@@ -326,14 +384,33 @@ const Tabungan = () => {
                     {editingId === entry.id ? (
                       <>
                         <div className="flex flex-1 items-center gap-1.5">
-                          <Input
-                            type="number"
-                            inputMode="numeric"
-                            value={editAmount}
-                            onChange={(e) => setEditAmount(e.target.value)}
-                            className="h-8 w-24 text-xs"
-                            aria-label="Nominal setoran"
-                          />
+                          <div className="w-24 space-y-1">
+                            <Input
+                              type="text"
+                              inputMode="numeric"
+                              value={editAmount}
+                              onChange={(e) => {
+                                const raw = e.target.value;
+                                setEditAmount(raw);
+                                const parsed = parseRupiahInput(raw);
+                                if (parsed === null) {
+                                  setEditAmountError(raw.trim() ? "Nominal tidak valid" : "");
+                                  return;
+                                }
+                                setEditAmount(formatRupiahInput(parsed));
+                                setEditAmountError("");
+                              }}
+                              className="h-8 w-full text-xs"
+                              aria-label="Nominal setoran"
+                              aria-invalid={Boolean(editAmountError)}
+                              aria-describedby={editAmountError ? "edit-amount-error" : undefined}
+                            />
+                            {editAmountError && (
+                              <p id="edit-amount-error" role="alert" className="text-[10px] text-destructive">
+                                {editAmountError}
+                              </p>
+                            )}
+                          </div>
                           <Input
                             type="date"
                             value={editDate}
