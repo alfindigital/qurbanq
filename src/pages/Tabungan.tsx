@@ -12,7 +12,7 @@ import { animalOptions, formatCurrency, generateChatLink, getNextIdulAdha } from
 import ReverseCalculator from "@/components/ReverseCalculator";
 import { calcStreak } from "@/lib/streak";
 import { loadReminders, saveReminders } from "@/lib/notifications";
-import { formatRupiahInput, parseRupiahInput } from "@/lib/rupiah-input";
+import { formatRupiahInput, parseRupiahInput, readRupiahChange } from "@/lib/rupiah-input";
 
 const TABUNGAN_KEY = "qurbanku-tabungan";
 const LEDGER_KEY = "qurbanku-tabungan-ledger";
@@ -230,7 +230,9 @@ const Tabungan = () => {
                 onChange={(e) => {
                   const raw = e.target.value;
                   setSavedInput(raw);
-                  const parsed = parseRupiahInput(raw);
+                  const parsed = raw === ""
+                    ? 0
+                    : readRupiahChange(raw, (e.nativeEvent as InputEvent).inputType);
                   if (parsed === null) {
                     setSavedError(raw.trim() ? "Nominal tidak valid" : "");
                     return;
@@ -340,7 +342,7 @@ const Tabungan = () => {
                   onChange={(e) => {
                     const raw = e.target.value;
                     setQuickAmount(raw);
-                    const parsed = parseRupiahInput(raw);
+                    const parsed = readRupiahChange(raw, (e.nativeEvent as InputEvent).inputType);
                     if (parsed === null) {
                       setQuickAmountError(raw.trim() ? "Nominal tidak valid" : "");
                       return;
@@ -392,7 +394,7 @@ const Tabungan = () => {
                               onChange={(e) => {
                                 const raw = e.target.value;
                                 setEditAmount(raw);
-                                const parsed = parseRupiahInput(raw);
+                                const parsed = readRupiahChange(raw, (e.nativeEvent as InputEvent).inputType);
                                 if (parsed === null) {
                                   setEditAmountError(raw.trim() ? "Nominal tidak valid" : "");
                                   return;

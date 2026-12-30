@@ -21,6 +21,12 @@ export const parseRupiahInput = (text: string): number | null => {
   return amount;
 };
 
+/** Membaca perubahan input; titik sementara diabaikan saat mengetik, tetapi tidak saat menempel. */
+export const readRupiahChange = (text: string, inputType?: string): number | null =>
+  inputType === "insertFromPaste"
+    ? parseRupiahInput(text)
+    : parseRupiahInput(text.replace(/\./g, ""));
+
 /** Memformat angka Rupiah dengan pemisah ribuan id-ID. */
 export const formatRupiahInput = (value: number): string =>
   new Intl.NumberFormat("id-ID").format(value);

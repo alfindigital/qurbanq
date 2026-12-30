@@ -3,7 +3,7 @@ import { Sparkles, TrendingUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { animalOptions, formatCurrency, getDaysUntilIdulAdha } from "@/lib/qurban-data";
-import { formatRupiahInput, parseRupiahInput } from "@/lib/rupiah-input";
+import { formatRupiahInput, parseRupiahInput, readRupiahChange } from "@/lib/rupiah-input";
 
 // #21 Reverse calculator — "kalau nabung Rp X/hari, hewan apa yang muat?"
 const ReverseCalculator = () => {
@@ -22,9 +22,9 @@ const ReverseCalculator = () => {
 
   const presets = [10000, 20000, 50000, 100000];
 
-  const handlePerDayChange = (raw: string) => {
+  const handlePerDayChange = (raw: string, inputType?: string) => {
     setPerDayInput(raw);
-    const parsed = parseRupiahInput(raw);
+    const parsed = raw === "" ? 0 : readRupiahChange(raw, inputType);
     if (parsed === null) {
       setPerDayError(raw.trim() ? "Nominal tidak valid" : "");
       return;
@@ -57,7 +57,7 @@ const ReverseCalculator = () => {
             type="text"
             inputMode="numeric"
             value={perDayInput}
-            onChange={(e) => handlePerDayChange(e.target.value)}
+            onChange={(e) => handlePerDayChange(e.target.value, (e.nativeEvent as InputEvent).inputType)}
             className="flex-1 border-0 bg-transparent px-0 text-lg font-bold text-forest shadow-none focus-visible:ring-0"
             aria-invalid={Boolean(perDayError)}
             aria-describedby={perDayError ? "reverse-perday-error" : undefined}
