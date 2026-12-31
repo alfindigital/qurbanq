@@ -67,7 +67,8 @@ export const downloadBackup = () => {
   const blob = new Blob([json], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  const stamp = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   a.href = url;
   a.download = `qurbanku-backup-${stamp}.json`;
   document.body.appendChild(a);
