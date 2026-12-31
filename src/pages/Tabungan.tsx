@@ -26,6 +26,14 @@ interface LedgerEntry {
   note?: string;
 }
 
+// Kunci tanggal "YYYY-MM-DD" dalam waktu lokal perangkat, bukan UTC.
+const localDateKey = (iso: string) => {
+  const d = new Date(iso);
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${month}-${day}`;
+};
+
 const loadTabungan = () => {
   try {
     const raw = localStorage.getItem(TABUNGAN_KEY);
@@ -137,7 +145,7 @@ const Tabungan = () => {
     setEditingId(entry.id);
     setEditAmount(formatRupiahInput(entry.amount));
     setEditAmountError("");
-    setEditDate(entry.date.slice(0, 10));
+    setEditDate(localDateKey(entry.date));
   };
 
   const cancelEdit = () => {
@@ -154,16 +162,20 @@ const Tabungan = () => {
       toast.error("Nominal harus lebih dari 0");
       return;
     }
-    const d = new Date(editDate);
-    if (isNaN(d.getTime())) {
-      toast.error("Tanggal tidak valid");
-      return;
-    }
     const prev = ledger.find((l) => l.id === id);
     if (!prev) return;
+    let date = prev.date;
+    if (editDate !== localDateKey(prev.date)) {
+      const d = new Date(`${editDate}T12:00:00`);
+      if (isNaN(d.getTime())) {
+        toast.error("Tanggal tidak valid");
+        return;
+      }
+      date = d.toISOString();
+    }
     const diff = amt - prev.amount;
     setLedger((list) =>
-      list.map((l) => (l.id === id ? { ...l, amount: amt, date: d.toISOString() } : l)),
+      list.map((l) => (l.id === id ? { ...l, amount: amt, date } : l)),
     );
     setSaved((s) => Math.max(0, s + diff));
     cancelEdit();
