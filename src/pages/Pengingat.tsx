@@ -8,12 +8,10 @@ import { Clock, MessageCircle, CheckCircle2, Bell, BellOff, BellRing, Download, 
 import SEO from "@/components/SEO";
 import { getDaysUntilIdulAdha, getNextIdulAdhaInfo, preparationChecklist, generateChatLink } from "@/lib/qurban-data";
 import { downloadBackup, importAllData, pickBackupFile } from "@/lib/storage";
+import { buildReminderIcs, googleCalendarUrl } from "@/lib/calendar";
 import {
   loadReminders,
   saveReminders,
-  requestNotificationPermission,
-  getNotificationPermission,
-  sendBrowserNotification,
   checkAndTriggerReminders,
   type ReminderSetting,
 } from "@/lib/notifications";
@@ -29,7 +27,6 @@ const Pengingat = () => {
     } catch { return {}; }
   });
   const [reminders, setReminders] = useState<ReminderSetting[]>(loadReminders);
-  const [notifPermission, setNotifPermission] = useState<NotificationPermission | "unsupported">(getNotificationPermission);
 
   useEffect(() => {
     const update = () => {
@@ -66,10 +63,6 @@ const Pengingat = () => {
   useEffect(() => {
     const triggered = checkAndTriggerReminders(reminders);
     triggered.forEach((r) => {
-      sendBrowserNotification(
-        "🐾 Pengingat Qurban",
-        `Idul Adha tinggal ${r.daysBefore} hari lagi! Pastikan persiapan qurban sudah siap.`
-      );
       toast.info(`Pengingat: Idul Adha ${r.daysBefore} hari lagi!`, {
         description: "Pastikan persiapan qurban sudah siap.",
         duration: 8000,
@@ -77,15 +70,16 @@ const Pengingat = () => {
     });
   }, [reminders]);
 
-  const handleEnableNotifications = async () => {
-    const permission = await requestNotificationPermission();
-    setNotifPermission(permission);
-    if (permission === "granted") {
-      toast.success("Notifikasi diaktifkan!", { description: "Anda akan menerima pengingat qurban." });
-      sendBrowserNotification("Notifikasi Aktif", "Anda akan menerima pengingat menjelang Idul Adha.");
-    } else {
-      toast.error("Izin notifikasi ditolak", { description: "Aktifkan dari pengaturan browser untuk menerima pengingat." });
-    }
+  const saveToCalendar = () => {
+    const blob = new Blob([buildReminderIcs(reminders, targetDate, hijriYear)], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `pengingat-qurban-${hijriYear}H.ics`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
   };
 
   const toggleReminder = (id: string) => {
@@ -112,12 +106,12 @@ const Pengingat = () => {
     <div className="space-y-5">
       <SEO
         title="Pengingat Qurban — Countdown & Checklist | Qurbanku"
-        description="Countdown menuju Idul Adha, notifikasi pengingat H-30 & H-7, dan checklist persiapan qurban lengkap."
+        description="Countdown menuju Idul Adha, pengingat kalender H-30 & H-7, dan checklist persiapan qurban lengkap."
         path="/pengingat"
       />
       <div>
         <h1 className="text-xl font-bold text-foreground">Pengingat</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">Countdown, notifikasi & checklist</p>
+        <p className="text-sm text-muted-foreground mt-0.5">Countdown, pengingat kalender & checklist</p>
       </div>
 
       {/* Countdown */}
@@ -141,12 +135,12 @@ const Pengingat = () => {
         </div>
       </div>
 
-      {/* Notification Settings */}
+      {/* Pengingat kalender */}
       <div className="rounded-xl border bg-card p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <BellRing className="h-4 w-4 text-primary" strokeWidth={1.8} />
-            <h2 className="text-sm font-semibold">Pengingat Notifikasi</h2>
+            <h2 className="text-sm font-semibold">Pengingat Kalender</h2>
           </div>
           {activeReminders > 0 && (
             <span className="text-[10px] font-medium bg-primary/10 text-primary px-2 py-0.5 rounded-full">
@@ -154,34 +148,6 @@ const Pengingat = () => {
             </span>
           )}
         </div>
-
-        {notifPermission === "unsupported" && (
-          <p className="text-xs text-muted-foreground bg-muted/50 rounded-lg p-2.5">
-            Browser Anda tidak mendukung notifikasi push.
-          </p>
-        )}
-
-        {notifPermission === "denied" && (
-          <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-2.5">
-            <p className="text-xs text-destructive">
-              Izin notifikasi ditolak. Aktifkan dari pengaturan browser Anda.
-            </p>
-          </div>
-        )}
-
-        {notifPermission === "default" && (
-          <Button size="sm" variant="outline" className="w-full" onClick={handleEnableNotifications}>
-            <Bell className="mr-2 h-3.5 w-3.5" strokeWidth={1.8} />
-            Aktifkan Notifikasi Push
-          </Button>
-        )}
-
-        {notifPermission === "granted" && (
-          <p className="text-xs text-primary flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.8} />
-            Notifikasi push aktif
-          </p>
-        )}
 
         <div className="space-y-1.5">
           <AnimatePresence>
@@ -199,14 +165,26 @@ const Pengingat = () => {
                   ) : (
                     <BellOff className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.8} />
                   )}
-                  <span className={`text-sm ${r.enabled ? "font-medium" : "text-muted-foreground"}`}>
-                    {r.label}
-                  </span>
+                  <div>
+                    <span className={`text-sm ${r.enabled ? "font-medium" : "text-muted-foreground"}`}>
+                      {r.label}
+                    </span>
+                    {r.enabled && (
+                      <a
+                        href={googleCalendarUrl(r, targetDate, hijriYear)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Google Calendar — ${r.label}`}
+                        className="block text-xs text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+                      >
+                        Google Calendar
+                      </a>
+                    )}
+                  </div>
                 </div>
                 <Switch
                   checked={r.enabled}
                   onCheckedChange={() => toggleReminder(r.id)}
-                  disabled={notifPermission !== "granted" && notifPermission !== "unsupported"}
                   aria-label={`Pengingat ${r.label}`}
                 />
               </motion.div>
@@ -214,11 +192,13 @@ const Pengingat = () => {
           </AnimatePresence>
         </div>
 
-        {notifPermission !== "granted" && notifPermission !== "unsupported" && (
-          <p className="text-[10px] text-muted-foreground text-center">
-            Aktifkan notifikasi push terlebih dahulu untuk mengatur pengingat
-          </p>
-        )}
+        <Button className="w-full" onClick={saveToCalendar} disabled={activeReminders === 0}>
+          <Download className="mr-2 h-4 w-4" strokeWidth={1.8} />
+          Simpan ke Kalender
+        </Button>
+        <p className="text-xs text-muted-foreground">
+          Pengingat dibunyikan oleh aplikasi kalender di HP-mu. Tanggal Idul Adha masih perkiraan.
+        </p>
       </div>
 
       {/* Checklist */}
