@@ -192,7 +192,7 @@ const Pengingat = () => {
           </AnimatePresence>
         </div>
 
-        <Button className="w-full" onClick={saveToCalendar} disabled={activeReminders === 0}>
+        <Button className="w-full disabled:bg-muted disabled:text-foreground disabled:opacity-100" onClick={saveToCalendar} disabled={activeReminders === 0}>
           <Download className="mr-2 h-4 w-4" strokeWidth={1.8} />
           Simpan ke Kalender
         </Button>
