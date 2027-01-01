@@ -12,6 +12,7 @@ import { animalOptions, formatCurrency, generateChatLink, getDaysUntilIdulAdha, 
 import { pushOrderHistory } from "@/lib/order-history";
 import { animalIconMap } from "@/components/AnimalIcons";
 import { buildShareUrl, readIncomingShare } from "@/lib/share-state";
+import { reconcilePersons, participantCapacityError, validatePersons } from "@/lib/participants";
 
 // #19: perkiraan bobot karkas ~55% dari bobot hidup; dibagi 3 (keluarga/sedekah/hadiah)
 const parseWeightKg = (w: string): number => {
@@ -46,16 +47,6 @@ const loadPaid = (): string[] => {
   return [];
 };
 
-const validatePersons = (value: string, max: number): string | undefined => {
-  const trimmed = value.trim();
-  if (!trimmed) return "Jumlah peserta wajib diisi";
-  const n = Number(trimmed);
-  if (Number.isNaN(n) || !Number.isInteger(n)) return "Jumlah peserta harus berupa angka bulat";
-  if (n < 1) return "Jumlah peserta minimal 1 orang";
-  if (n > max) return `Jumlah peserta maksimal ${max} orang`;
-  return undefined;
-};
-
 const Kalkulator = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -64,13 +55,16 @@ const Kalkulator = () => {
   const cheapestAnimal = animalOptions
     .filter((a) => a.type === "kambing" || a.type === "domba")
     .sort((a, b) => a.price - b.price)[0];
-  const defaultType: AnimalType = saved?.type ?? cheapestAnimal?.type ?? "kambing";
-  const defaultAnimal = saved?.animal ?? cheapestAnimal?.id ?? null;
-  const defaultPersons = Math.min(saved?.persons ?? cheapestAnimal?.maxPersons ?? 1, cheapestAnimal?.maxPersons ?? 1);
+  const savedAnimal = animalOptions.find((a) => a.id === saved?.animal);
+  const initialAnimal = savedAnimal ?? cheapestAnimal;
+  const defaultType: AnimalType = initialAnimal?.type ?? "kambing";
+  const defaultAnimal = initialAnimal?.id ?? null;
+  const initialParticipants = saved?.participants?.length ? saved.participants : [""];
+  const defaultPersons = reconcilePersons(saved?.persons ?? cheapestAnimal?.maxPersons ?? 1, initialParticipants, initialAnimal?.maxPersons ?? 1);
   const [selectedType, setSelectedType] = useState<AnimalType | null>(defaultType);
   const [selectedAnimal, setSelectedAnimal] = useState<string | null>(defaultAnimal);
   const [persons, setPersons] = useState(defaultPersons);
-  const [participants, setParticipants] = useState<string[]>(saved?.participants?.length ? saved.participants : [""]);
+  const [participants, setParticipants] = useState<string[]>(initialParticipants);
   const [paidParticipants, setPaidParticipants] = useState<string[]>(loadPaid);
   const [newName, setNewName] = useState("");
   const [personsInput, setPersonsInput] = useState(String(defaultPersons));
@@ -115,13 +109,14 @@ const Kalkulator = () => {
   useEffect(() => {
     const incoming = readIncomingShare();
     if (!incoming) return;
-    if (incoming.type) setSelectedType(incoming.type);
-    if (incoming.animal) setSelectedAnimal(incoming.animal);
-    if (typeof incoming.persons === "number") {
-      setPersons(incoming.persons);
-      setPersonsInput(String(incoming.persons));
-    }
-    if (incoming.participants?.length) setParticipants(incoming.participants);
+    const sharedAnimal = animalOptions.find((a) => a.id === incoming.animal) ?? initialAnimal;
+    const names = incoming.participants?.length ? incoming.participants : [""];
+    const next = reconcilePersons(incoming.persons, names, sharedAnimal?.maxPersons ?? 1);
+    setSelectedType(sharedAnimal?.type ?? defaultType);
+    setSelectedAnimal(sharedAnimal?.id ?? null);
+    setPersons(next);
+    setPersonsInput(String(next));
+    setParticipants(names);
     toast.success("Konfigurasi qurban dimuat dari link");
   }, []);
 
@@ -136,16 +131,22 @@ const Kalkulator = () => {
     localStorage.setItem(PAID_KEY, JSON.stringify(paidParticipants));
   }, [paidParticipants]);
 
-  // Pastikan jumlah peserta tidak melebihi kapasitas hewan yang dipilih.
+  // Pulihkan jumlah peserta dari nama tanpa menurunkannya saat nama dihapus.
   useEffect(() => {
     if (!animal) return;
-    if (persons > animal.maxPersons) {
-      const next = animal.maxPersons;
+    const next = reconcilePersons(persons, participants, animal.maxPersons);
+    if (next !== persons) {
       setPersons(next);
       setPersonsInput(String(next));
-      setErrors((prev) => ({ ...prev, persons: undefined }));
     }
-  }, [animal, persons]);
+    const capacityError = participantCapacityError(participants, animal.maxPersons);
+    setErrors((prev) => {
+      if (capacityError) return prev.persons === capacityError ? prev : { ...prev, persons: capacityError };
+      return prev.persons?.startsWith("Jumlah nama melebihi kapasitas")
+        ? { ...prev, persons: undefined }
+        : prev;
+    });
+  }, [animal, persons, participants]);
 
   const canPatungan = animal && animal.maxPersons > 1;
 
@@ -168,8 +169,12 @@ const Kalkulator = () => {
     if (!a) return;
     setSelectedAnimal(id);
     if (validParticipants.length > a.maxPersons) {
+      toast.warning(participantCapacityError(validParticipants, a.maxPersons), {
+        description: `Daftar peserta dibatasi menjadi ${a.maxPersons} nama.`,
+      });
       setParticipants(validParticipants.slice(0, a.maxPersons));
     }
+    setErrors((prev) => ({ ...prev, persons: undefined }));
   };
 
   const addParticipant = () => {
@@ -180,7 +185,12 @@ const Kalkulator = () => {
       toast.error("Nama sudah ada", { description: `"${name}" sudah terdaftar sebagai peserta.` });
       return;
     }
-    setParticipants([...validParticipants, name]);
+    const names = [...validParticipants, name];
+    const next = reconcilePersons(persons, names, animal.maxPersons);
+    setParticipants(names);
+    setPersons(next);
+    setPersonsInput(String(next));
+    setErrors((prev) => ({ ...prev, persons: undefined }));
     setNewName("");
   };
 
@@ -254,7 +264,7 @@ const Kalkulator = () => {
     } catch {
       toast.error("Gagal membuat gambar", { id: "export" });
     }
-  }, [animal]);
+  }, [animal, personsInput, participants]);
 
   const validateAll = (): boolean => {
     const priceErr = !animal
@@ -263,7 +273,7 @@ const Kalkulator = () => {
         ? "Estimasi harga hewan tidak valid"
         : undefined;
     const personsErr = animal
-      ? validatePersons(personsInput, animal.maxPersons)
+      ? validatePersons(personsInput, animal.maxPersons, participants)
       : "Pilih hewan qurban terlebih dahulu";
     setErrors({ price: priceErr, persons: personsErr });
     if (priceErr || personsErr) {
@@ -380,8 +390,8 @@ const Kalkulator = () => {
                 value={personsInput}
                 onChange={(e) => {
                   const val = e.target.value;
-                  setPersonsInput(val);
-                  const err = validatePersons(val, animal!.maxPersons);
+                  const err = validatePersons(val, animal!.maxPersons, participants);
+                  setPersonsInput(err === "Jumlah peserta tidak boleh kurang dari jumlah nama" ? String(persons) : val);
                   setErrors((prev) => ({ ...prev, persons: err }));
                   const n = parseInt(val, 10);
                   if (!err && !Number.isNaN(n)) {
@@ -390,7 +400,7 @@ const Kalkulator = () => {
                   }
                 }}
                 onBlur={() => {
-                  const err = validatePersons(personsInput, animal!.maxPersons);
+                  const err = validatePersons(personsInput, animal!.maxPersons, participants);
                   setErrors((prev) => ({ ...prev, persons: err }));
                   if (err) setPersonsInput(String(persons));
                 }}
@@ -491,6 +501,9 @@ const Kalkulator = () => {
 
 
       {/* Result */}
+      {animal && !canPatungan && errors.persons && (
+        <p className="text-xs text-destructive" role="alert">{errors.persons}</p>
+      )}
       {animal && (
         <div ref={summaryRef} className="rounded-2xl border border-primary/20 bg-primary/5 p-5 space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Ringkasan</p>
