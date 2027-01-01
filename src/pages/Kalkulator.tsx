@@ -391,7 +391,7 @@ const Kalkulator = () => {
                 onChange={(e) => {
                   const val = e.target.value;
                   const err = validatePersons(val, animal!.maxPersons, participants);
-                  setPersonsInput(err === "Jumlah peserta tidak boleh kurang dari jumlah nama" ? String(persons) : val);
+                  setPersonsInput(val);
                   setErrors((prev) => ({ ...prev, persons: err }));
                   const n = parseInt(val, 10);
                   if (!err && !Number.isNaN(n)) {

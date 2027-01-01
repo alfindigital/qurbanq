@@ -13,6 +13,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { animalOptions, faqItems, formatCurrency, generateChatLink, getDaysUntilIdulAdha, getNextIdulAdhaInfo, type AnimalType } from "@/lib/qurban-data";
 import { animalIconMap } from "@/components/AnimalIcons";
 import { buildShareUrl, readIncomingShare } from "@/lib/share-state";
+import { reconcilePersons } from "@/lib/participants";
 import { pushOrderHistory } from "@/lib/order-history";
 import TrustSection from "@/components/TrustSection";
 import TestimonialSection from "@/components/TestimonialSection";
@@ -100,6 +101,13 @@ const Index = () => {
   useEffect(() => {
     localStorage.setItem(PAID_KEY, JSON.stringify(paidParticipants));
   }, [paidParticipants]);
+
+  // Jumlah peserta mengikuti kapasitas hewan dan tidak kurang dari jumlah nama.
+  // Hanya dipicu perubahan hewan atau nama supaya angka yang sedang diketik tidak ditimpa.
+  useEffect(() => {
+    if (!animal) return;
+    setPersons((current) => reconcilePersons(current, participants, animal.maxPersons));
+  }, [animal, participants]);
 
   const canPatungan = animal && animal.maxPersons > 1;
 
@@ -352,6 +360,7 @@ const Index = () => {
                 max={animal!.maxPersons}
                 value={persons}
                 onChange={(e) => setPersons(Math.min(animal!.maxPersons, Math.max(1, parseInt(e.target.value) || 1)))}
+                onBlur={() => setPersons((current) => reconcilePersons(current, participants, animal!.maxPersons))}
                 className="w-20 bg-background"
                 aria-label="Jumlah peserta"
               />
