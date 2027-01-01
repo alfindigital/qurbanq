@@ -110,7 +110,8 @@ const Kalkulator = () => {
     const incoming = readIncomingShare();
     if (!incoming) return;
     const sharedAnimal = animalOptions.find((a) => a.id === incoming.animal) ?? initialAnimal;
-    const names = incoming.participants?.length ? incoming.participants : [""];
+    // Tautan tanpa nama tidak boleh menghapus nama yang sudah disimpan penerima.
+    const names = incoming.participants?.length ? incoming.participants : participants;
     const next = reconcilePersons(incoming.persons, names, sharedAnimal?.maxPersons ?? 1);
     setSelectedType(sharedAnimal?.type ?? defaultType);
     setSelectedAnimal(sharedAnimal?.id ?? null);

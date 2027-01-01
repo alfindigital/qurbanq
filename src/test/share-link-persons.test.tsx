@@ -28,4 +28,22 @@ describe("tautan berbagi di Beranda", () => {
     const input = (await screen.findByLabelText("Jumlah peserta")) as HTMLInputElement;
     expect(input.value).toBe("7");
   });
+
+  it("tautan tanpa nama mempertahankan nama tersimpan", async () => {
+    localStorage.setItem(
+      "qurbanku-kalkulator",
+      JSON.stringify({ type: "sapi", animal: "sapi-a", persons: 7, participants: ["Ali", "Budi"] }),
+    );
+    const url = new URL(buildShareUrl({ type: "sapi", animal: "sapi-a", persons: 5, participants: [] }));
+    window.history.replaceState(null, "", `/${url.search}${url.hash}`);
+    render(
+      <HelmetProvider>
+        <MemoryRouter>
+          <Index />
+        </MemoryRouter>
+      </HelmetProvider>,
+    );
+    expect(await screen.findByText("Budi")).toBeTruthy();
+    expect(JSON.parse(localStorage.getItem("qurbanku-kalkulator") ?? "{}").participants).toEqual(["Ali", "Budi"]);
+  });
 });

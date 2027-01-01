@@ -84,7 +84,8 @@ const Index = () => {
     const incoming = readIncomingShare();
     if (!incoming) return;
     const sharedAnimal = animalOptions.find((a) => a.id === incoming.animal);
-    const names = incoming.participants?.length ? incoming.participants : [""];
+    // Tautan tanpa nama tidak boleh menghapus nama yang sudah disimpan penerima.
+    const names = incoming.participants?.length ? incoming.participants : participants;
     if (incoming.type) setSelectedType(incoming.type);
     if (incoming.animal) setSelectedAnimal(incoming.animal);
     if (typeof incoming.persons === "number") {
