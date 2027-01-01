@@ -24,7 +24,7 @@ const slides = [
   {
     icon: Bell,
     title: "Pengingat Idul Adha",
-    body: "Countdown otomatis, checklist persiapan, dan notifikasi H-30/7/3/1 supaya persiapan qurban tidak mepet.",
+    body: "Countdown otomatis, checklist persiapan, dan pengingat kalender H-30/10/7/1 supaya persiapan qurban tidak mepet.",
     tone: "bg-peach-soft text-accent-foreground",
   },
 ];
