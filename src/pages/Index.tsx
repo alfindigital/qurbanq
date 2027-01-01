@@ -71,14 +71,26 @@ const Index = () => {
   const activePersons = persons;
   const costPerPerson = animal ? Math.ceil(animal.price / activePersons) : 0;
 
+  // Jumlah peserta mengikuti kapasitas hewan dan tidak kurang dari jumlah nama.
+  // Hanya dipicu perubahan hewan atau nama supaya angka yang sedang diketik tidak ditimpa.
+  // Harus sebelum efek tautan berbagi: kapasitas hewan lama tidak boleh memotong isi tautan.
+  useEffect(() => {
+    if (!animal) return;
+    setPersons((current) => reconcilePersons(current, participants, animal.maxPersons));
+  }, [animal, participants]);
+
   // #44: kalau user buka via share link `?p=<base64>`, prefill state.
   useEffect(() => {
     const incoming = readIncomingShare();
     if (!incoming) return;
+    const sharedAnimal = animalOptions.find((a) => a.id === incoming.animal);
+    const names = incoming.participants?.length ? incoming.participants : [""];
     if (incoming.type) setSelectedType(incoming.type);
     if (incoming.animal) setSelectedAnimal(incoming.animal);
-    if (typeof incoming.persons === "number") setPersons(incoming.persons);
-    if (incoming.participants?.length) setParticipants(incoming.participants);
+    if (typeof incoming.persons === "number") {
+      setPersons(sharedAnimal ? reconcilePersons(incoming.persons, names, sharedAnimal.maxPersons) : incoming.persons);
+    }
+    setParticipants(names);
     toast.success("Konfigurasi qurban dimuat dari link");
   }, []);
 
@@ -101,13 +113,6 @@ const Index = () => {
   useEffect(() => {
     localStorage.setItem(PAID_KEY, JSON.stringify(paidParticipants));
   }, [paidParticipants]);
-
-  // Jumlah peserta mengikuti kapasitas hewan dan tidak kurang dari jumlah nama.
-  // Hanya dipicu perubahan hewan atau nama supaya angka yang sedang diketik tidak ditimpa.
-  useEffect(() => {
-    if (!animal) return;
-    setPersons((current) => reconcilePersons(current, participants, animal.maxPersons));
-  }, [animal, participants]);
 
   const canPatungan = animal && animal.maxPersons > 1;
 
